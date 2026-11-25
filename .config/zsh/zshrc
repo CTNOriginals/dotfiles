@@ -64,3 +64,6 @@ export NVM_DIR="$HOME/.config/nvm"
 
 # Created by `pipx` on 2026-01-03 12:17:48
 # export PATH="$PATH:$HOME/.local/bin"
+
+# make completion: read targets from make database (includes included files)
+zstyle ':completion:*:make:*:targets' call-command true
