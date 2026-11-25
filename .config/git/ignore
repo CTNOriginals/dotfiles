@@ -1,2 +1,4 @@
 **/.nvim
 **/.claude
+
+**/.claude/settings.local.json
