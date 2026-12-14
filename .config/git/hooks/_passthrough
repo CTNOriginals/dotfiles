@@ -1,0 +1,7 @@
+#!/bin/sh
+# core.hooksPath replaces the repo's own .git/hooks folder.
+# This runs the repo's own hook of the same name, so those keep working.
+local_hook="$(git rev-parse --git-common-dir)/hooks/$(basename "$0")"
+if [ -x "$local_hook" ]; then
+	exec "$local_hook" "$@"
+fi

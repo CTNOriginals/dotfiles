@@ -23,6 +23,7 @@
 	defaultBranch = main
 [core]
 	editor = vim
+	hooksPath = /home/ctn/.config/git/hooks
 [credential "https://github.com"]
 	helper = 
 	helper = !/usr/bin/gh auth git-credential

@@ -1,0 +1,36 @@
+#!/bin/sh
+# Global commit-msg hook: strips AI attribution from commit messages.
+#
+# Removed:
+#   - Co-authored-by trailers from AI tools (matched on known AI names and emails)
+#   - "Generated with/by <AI tool>" lines
+#   - Session or thread links from AI tools
+# Co-authored-by trailers from people are kept.
+#
+# Enabled with: git config --global core.hooksPath ~/.config/git/hooks
+
+msg_file="$1"
+
+ai_coauthor='^co-authored-by:.*(claude|anthropic\.com|copilot|cursor(agent)?@|cursor\.(com|sh)|aider|openai\.com|codex|chatgpt|gemini|google-labs-jules|devin-ai|cognition\.ai|codeium|windsurf|opencode|ampcode\.com|factory-droid|sourcegraph|tabnine|qodo|kiro\.dev|amazon q)'
+ai_generated='^[^a-z0-9]*(generated|created|written|made) (with|by|using) \[?(claude|copilot|cursor|aider|codex|chatgpt|gemini|jules|devin|windsurf|opencode|amp|ai |an ai)'
+ai_link='(claude\.ai/code|ampcode\.com/threads|chatgpt\.com/(c|codex)/|cursor\.com/agents|jules\.google|app\.devin\.ai)'
+ai_trailer='^(amp-thread(-id)?|claude-session(-id)?|ai-session(-id)?|session-url|thread-url):'
+
+tmp_file="$(mktemp)" || exit 1
+
+grep -Eiv "$ai_coauthor|$ai_generated|$ai_trailer" "$msg_file" \
+	| grep -Eiv "^[[:space:]]*(<)?https?://[^[:space:]]*$ai_link[^[:space:]]*(>)?[[:space:]]*$" \
+	| awk '
+		# Drop trailing blank lines left behind by the removed trailers.
+		{ lines[NR] = $0; if ($0 ~ /[^[:space:]]/) last = NR }
+		END { for (i = 1; i <= last; i++) print lines[i] }
+	' > "$tmp_file"
+
+cat "$tmp_file" > "$msg_file"
+rm -f "$tmp_file"
+
+# core.hooksPath replaces the repo's own hooks folder, so run its commit-msg hook too.
+local_hook="$(git rev-parse --git-common-dir)/hooks/commit-msg"
+if [ -x "$local_hook" ]; then
+	exec "$local_hook" "$@"
+fi
