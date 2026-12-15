@@ -15,6 +15,11 @@ window#waybar {
     margin: 3px 6px;
 }
 
+#custom-workspaces {
+    margin: 3px 6px;
+    font-size: 11px;
+}
+
 #workspaces button {
     padding: 0 8px;
     margin: 0 2px;

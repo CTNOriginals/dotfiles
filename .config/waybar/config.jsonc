@@ -7,7 +7,7 @@
 	"spacing": 4, // Gaps between modules (4px)
 	// Choose the order of the modules
 	"modules-left": [
-		"hyprland/workspaces",
+		"custom/workspaces",
 		// "hyprland/submap",
 		// "hyprland/scratchpad"
 		// "custom/media"
@@ -82,6 +82,11 @@
 		// "on-click": "pavucontrol"
 	},
 	// Modules configuration
+	"custom/workspaces": {
+		"exec": "$XDG_CONFIG_HOME/waybar/workspaces.sh",
+		"format": "{}",
+		"escape": false
+	},
 	"hyprland/workspaces": {
 		"disable-scroll": true,
 		"all-outputs": false,
