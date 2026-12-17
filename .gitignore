@@ -36,6 +36,16 @@
 !/.config/hypr
 !/.config/opencode
 
+## claude (own content only; runtime state, caches and history stay out)
+!/.config/claude/
+/.config/claude/*
+!/.config/claude/CLAUDE.md
+!/.config/claude/keybindings.json
+!/.config/claude/agents
+!/.config/claude/skills
+/.config/claude/skills/synced
+/.config/claude/skills/.trash
+
 ### dotfiles
 !/.config/dotfiles/.ignore
 !/.config/dotfiles/tools
