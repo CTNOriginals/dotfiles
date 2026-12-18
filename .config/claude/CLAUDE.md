@@ -29,3 +29,7 @@ If a project contains a `CONVENTIONS.md` file, always read it before writing any
 ## Questions first
 
 If a request has unclear parts, ask about them before starting, and do the task only once they are answered. Never do the task first and then ask about something from the original request. Questions about new findings made during the work can still come afterwards.
+
+## Editing files
+
+Make file changes with the Edit (or Write) tool. Never edit files through Python or sed scripts in a shell.
